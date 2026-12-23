@@ -1,1531 +1,1035 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Conheça o OpenCode — Seu assistente criativo e prático</title>
-  <style>
-    :root {
-      --bg: #fdfaf6;
-      --surface: #ffffff;
-      --surface-soft: #f7f2ec;
-      --text: #221f26;
-      --muted: #655f6b;
-      --border: #ede6dc;
-
-      --accent: #7c5cff;
-      --accent-dark: #6342eb;
-      --accent-soft: #f1edff;
-
-      --peach: #ff8a65;
-      --peach-soft: #fff1eb;
-
-      --mint: #1ea87c;
-      --mint-soft: #e9f9f3;
-
-      --sky: #2c8ef4;
-      --sky-soft: #eaf4ff;
-
-      --amber: #d9821b;
-      --amber-soft: #fff6e6;
-
-      --rose: #e0527c;
-      --rose-soft: #ffedf2;
-
-      --radius-lg: 24px;
-      --radius-md: 18px;
-      --radius-sm: 12px;
-      --shadow-sm: 0 4px 18px rgba(34, 31, 38, 0.04);
-      --shadow-md: 0 12px 36px rgba(34, 31, 38, 0.07);
-      --shadow-lg: 0 22px 60px rgba(124, 92, 255, 0.14);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Fundos suaves decorativos */
-    .bg-blobs {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      overflow: hidden;
-    }
-
-    .blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.45;
-    }
-
-    .blob-1 {
-      width: 460px;
-      height: 460px;
-      background: #e5dcff;
-      top: -120px;
-      left: -100px;
-    }
-
-    .blob-2 {
-      width: 420px;
-      height: 420px;
-      background: #ffe2d6;
-      top: 180px;
-      right: -120px;
-    }
-
-    .blob-3 {
-      width: 380px;
-      height: 380px;
-      background: #daf5ec;
-      bottom: -80px;
-      left: 25%;
-    }
-
-    .container {
-      width: min(1120px, 92%);
-      margin: 0 auto;
-    }
-
-    /* Navegação */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(253, 250, 246, 0.82);
-      border-bottom: 1px solid rgba(237, 230, 220, 0.7);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 0;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 800;
-      font-size: 1.08rem;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), #a68aff);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      box-shadow: 0 8px 18px rgba(124, 92, 255, 0.28);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.94rem;
-      font-weight: 600;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding: 13px 22px;
-      border-radius: 999px;
-      transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-    }
-
-    .btn:active {
-      transform: translateY(1px) scale(0.99);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #fff;
-      box-shadow: 0 10px 24px rgba(124, 92, 255, 0.28);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(124, 92, 255, 0.36);
-    }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border: 1.5px solid var(--border);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-secondary:hover {
-      transform: translateY(-2px);
-      border-color: #d8cfc3;
-    }
-
-    .btn-sm {
-      padding: 9px 16px;
-      font-size: 0.87rem;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 72px 0 64px;
-      display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      align-items: center;
-      gap: 48px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 20px;
-    }
-
-    .pill-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.2);
-    }
-
-    h1 {
-      font-family: Georgia, 'Palatino Linotype', Cambria, serif;
-      font-size: clamp(2.4rem, 4.6vw, 3.65rem);
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      margin-bottom: 20px;
-      color: var(--text);
-    }
-
-    h1 .highlight {
-      color: var(--accent);
-      position: relative;
-      display: inline-block;
-    }
-
-    h1 .highlight::after {
-      content: "";
-      position: absolute;
-      left: -2px;
-      right: -2px;
-      bottom: 4px;
-      height: 12px;
-      background: rgba(255, 138, 101, 0.28);
-      border-radius: 6px;
-      z-index: -1;
-    }
-
-    .hero-text {
-      font-size: 1.12rem;
-      color: var(--muted);
-      max-width: 540px;
-      margin-bottom: 30px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 26px;
-    }
-
-    .hero-trust {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-
-    .hero-trust span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .check-icon {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--mint-soft);
-      color: var(--mint);
-      display: inline-grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    /* Card ilustrativo do Hero */
-    .hero-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 24px;
-      box-shadow: var(--shadow-lg);
-      position: relative;
-    }
-
-    .chat-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 18px;
-    }
-
-    .chat-dots {
-      display: flex;
-      gap: 6px;
-    }
-
-    .chat-dots i {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: block;
-    }
-
-    .chat-dots i:nth-child(1) { background: #ff8e8e; }
-    .chat-dots i:nth-child(2) { background: #ffd166; }
-    .chat-dots i:nth-child(3) { background: #6ee7b7; }
-
-    .chat-status {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--mint);
-      background: var(--mint-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .bubble {
-      border-radius: 18px;
-      padding: 13px 16px;
-      font-size: 0.93rem;
-      margin-bottom: 12px;
-      line-height: 1.5;
-    }
-
-    .bubble-user {
-      background: var(--accent-soft);
-      color: var(--text);
-      margin-left: 26px;
-      border-bottom-right-radius: 6px;
-      font-weight: 500;
-    }
-
-    .bubble-ai {
-      background: var(--surface-soft);
-      color: var(--text);
-      margin-right: 16px;
-      border-bottom-left-radius: 6px;
-    }
-
-    .mini-steps {
-      display: grid;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .mini-step {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .mini-badge {
-      width: 22px;
-      height: 22px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      font-size: 0.75rem;
-      flex-shrink: 0;
-    }
-
-    .floating-tag {
-      position: absolute;
-      bottom: -18px;
-      left: -18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px 14px;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-
-    /* Seções gerais */
-    section {
-      padding: 72px 0;
-    }
-
-    .section-head {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 44px;
-    }
-
-    .section-label {
-      display: inline-block;
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    h2 {
-      font-family: Georgia, 'Palatino Linotype', Cambria, serif;
-      font-size: clamp(1.85rem, 3.4vw, 2.65rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin-bottom: 14px;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      font-size: 1.04rem;
-    }
-
-    /* Destaque: Seu novo site */
-    .spotlight {
-      background: linear-gradient(135deg, #ffffff 0%, #f6f2ff 55%, #fff5f0 100%);
-      border: 1.5px solid #e9e2ff;
-      border-radius: 32px;
-      padding: 44px;
-      box-shadow: var(--shadow-md);
-      display: grid;
-      grid-template-columns: 1fr 1.08fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .spotlight h2 {
-      text-align: left;
-      margin-bottom: 14px;
-    }
-
-    .spotlight p.lead {
-      color: var(--muted);
-      font-size: 1.02rem;
-      margin-bottom: 24px;
-    }
-
-    .site-perks {
-      display: grid;
-      gap: 12px;
-    }
-
-    .site-perk {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      background: rgba(255, 255, 255, 0.8);
-      border: 1px solid rgba(233, 226, 255, 0.9);
-      padding: 13px 15px;
-      border-radius: 16px;
-    }
-
-    .site-perk strong {
-      display: block;
-      font-size: 0.96rem;
-      margin-bottom: 2px;
-    }
-
-    .site-perk span {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .steps-timeline {
-      display: grid;
-      gap: 14px;
-    }
-
-    .step-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px 20px;
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .step-card:hover {
-      transform: translateX(4px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .step-num {
-      width: 38px;
-      height: 38px;
-      border-radius: 14px;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      font-size: 1rem;
-    }
-
-    .step-card h3 {
-      font-size: 1.02rem;
-      margin-bottom: 4px;
-    }
-
-    .step-card p {
-      font-size: 0.91rem;
-      color: var(--muted);
-    }
-
-    /* Grade de capacidades */
-    .caps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .cap-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .cap-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: #dfd6cb;
-    }
-
-    .icon-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 4px;
-    }
-
-    .ic-purple { background: var(--accent-soft); color: var(--accent-dark); }
-    .ic-peach  { background: var(--peach-soft);  color: #e05e36; }
-    .ic-mint   { background: var(--mint-soft);   color: var(--mint); }
-    .ic-sky    { background: var(--sky-soft);    color: var(--sky); }
-    .ic-amber  { background: var(--amber-soft);  color: var(--amber); }
-    .ic-rose   { background: var(--rose-soft);   color: var(--rose); }
-
-    .cap-card h3 {
-      font-size: 1.1rem;
-      letter-spacing: -0.01em;
-    }
-
-    .cap-card p {
-      font-size: 0.93rem;
-      color: var(--muted);
-      flex: 1;
-    }
-
-    .cap-example {
-      font-size: 0.83rem;
-      background: var(--surface-soft);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-weight: 500;
-    }
-
-    .cap-example strong {
-      color: var(--accent-dark);
-    }
-
-    /* Diferença simples */
-    .compare-box {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    .compare-card {
-      border-radius: var(--radius-lg);
-      padding: 30px;
-      border: 1px solid var(--border);
-    }
-
-    .compare-old {
-      background: #f8f5f1;
-    }
-
-    .compare-new {
-      background: linear-gradient(160deg, #ffffff 0%, #f3efff 100%);
-      border-color: #dfd6ff;
-      box-shadow: var(--shadow-md);
-    }
-
-    .compare-tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 5px 11px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .tag-muted {
-      background: #ebe4dc;
-      color: #6b635a;
-    }
-
-    .tag-accent {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .compare-card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 14px;
-    }
-
-    .compare-list {
-      list-style: none;
-      display: grid;
-      gap: 11px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .compare-list li {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-    }
-
-    /* Exemplos interativos de pedidos */
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 28px;
-    }
-
-    .filter-btn {
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      padding: 9px 18px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .filter-btn:hover {
-      border-color: #cfc5b8;
-      color: var(--text);
-    }
-
-    .filter-btn.active {
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
-    }
-
-    .prompts-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .prompt-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .prompt-card.hidden {
-      display: none;
-    }
-
-    .prompt-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .prompt-cat {
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      color: var(--muted);
-    }
-
-    .prompt-quote {
-      font-size: 0.98rem;
-      font-weight: 500;
-      color: var(--text);
-      line-height: 1.55;
-    }
-
-    .copy-btn {
-      align-self: flex-start;
-      border: none;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background-color 0.18s ease, transform 0.15s ease;
-    }
-
-    .copy-btn:hover {
-      background: #e4dbff;
-    }
-
-    .copy-btn.copied {
-      background: var(--mint-soft);
-      color: var(--mint);
-    }
-
-    /* FAQ */
-    .faq-list {
-      max-width: 780px;
-      margin: 0 auto;
-      display: grid;
-      gap: 12px;
-    }
-
-    .faq-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .faq-q {
-      width: 100%;
-      background: none;
-      border: none;
-      padding: 20px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      text-align: left;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .faq-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--surface-soft);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      transition: transform 0.22s ease, background-color 0.22s ease;
-    }
-
-    .faq-item.open .faq-icon {
-      transform: rotate(45deg);
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-    }
-
-    .faq-a {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.28s ease;
-    }
-
-    .faq-a-inner {
-      padding: 0 24px 22px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    /* CTA Final */
-    .cta-banner {
-      background: linear-gradient(135deg, #251f38 0%, #3a2d66 55%, #5b3fb3 100%);
-      color: #fff;
-      border-radius: 32px;
-      padding: 52px 36px;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(37, 31, 56, 0.22);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .cta-banner::before {
-      content: "";
-      position: absolute;
-      width: 260px;
-      height: 260px;
-      border-radius: 50%;
-      background: rgba(255, 138, 101, 0.22);
-      filter: blur(55px);
-      top: -60px;
-      right: -40px;
-    }
-
-    .cta-banner h2 {
-      color: #fff;
-      max-width: 620px;
-      margin: 0 auto 14px;
-      position: relative;
-    }
-
-    .cta-banner p {
-      color: rgba(255, 255, 255, 0.84);
-      max-width: 560px;
-      margin: 0 auto 28px;
-      font-size: 1.03rem;
-      position: relative;
-    }
-
-    .cta-starter {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 20px;
-      padding: 12px 14px 12px 20px;
-      max-width: 660px;
-      position: relative;
-    }
-
-    .cta-starter span {
-      font-size: 0.94rem;
-      color: #fff;
-      font-weight: 500;
-    }
-
-    footer {
-      padding: 36px 0 48px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    /* Animação suave ao aparecer */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Responsivo */
-    @media (max-width: 940px) {
-      .hero,
-      .spotlight,
-      .compare-box {
-        grid-template-columns: 1fr;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atreva-se Companhia de Teatro | Teatro em Santa Maria/RS</title>
+  <meta name="description" content="Companhia de teatro de Santa Maria/RS desde 2014. Espetáculos adultos e infantis, palhaçaria, contações de histórias, oficinas e o Sarau dxs Atrevidxs.">
+  <meta name="author" content="Atreva-se Companhia de Teatro">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#171120">
+  <link rel="canonical" href="https://companhiadeteatroatrevase.com/">
+
+  <!-- Open Graph / redes sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Atreva-se Companhia de Teatro">
+  <meta property="og:url" content="https://companhiadeteatroatrevase.com/">
+  <meta property="og:title" content="Atreva-se Companhia de Teatro — Teatro que atreve. Histórias que ficam.">
+  <meta property="og:description" content="Espetáculos adultos e infantis, palhaçaria, contações de histórias, oficinas e o Ponto de Cultura Sarau dxs Atrevidxs. Santa Maria/RS, desde 2014.">
+  <meta property="og:image" content="https://companhiadeteatroatrevase.com/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cena de Contos de Ananse ao lado do título Teatro que atreve. Histórias que ficam.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Atreva-se Companhia de Teatro — Teatro que atreve. Histórias que ficam.">
+  <meta name="twitter:description" content="Teatro adulto e infantil, palhaçaria, contações, oficinas e Sarau dxs Atrevidxs em Santa Maria/RS.">
+  <meta name="twitter:image" content="https://companhiadeteatroatrevase.com/assets/img/og-image.jpg">
+
+  <!-- Ícones -->
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Tipografia e imagem principal -->
+  <link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero-contos-ananse.jpg" as="image" type="image/jpeg" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Dados estruturados -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TheaterGroup",
+        "@id": "https://companhiadeteatroatrevase.com/#companhia",
+        "name": "Atreva-se Companhia de Teatro",
+        "alternateName": "Atreva-se Cia de Teatro",
+        "url": "https://companhiadeteatroatrevase.com/",
+        "logo": "https://companhiadeteatroatrevase.com/assets/img/logo-atrevase.png",
+        "image": "https://companhiadeteatroatrevase.com/assets/img/og-image.jpg",
+        "description": "Companhia de teatro de Santa Maria/RS fundada em 2014, com espetáculos adultos e infantis, palhaçaria, contações de histórias, oficinas de formação e o Ponto de Cultura Sarau dxs Atrevidxs.",
+        "foundingDate": "2014",
+        "founder": { "@type": "Person", "name": "Karina Maia Dick" },
+        "email": "atrevasecompanhiadeteatro@gmail.com",
+        "telephone": "+55-55-99164-3155",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Santa Maria",
+          "addressRegion": "RS",
+          "addressCountry": "BR"
+        },
+        "areaServed": [
+          { "@type": "State", "name": "Rio Grande do Sul" },
+          { "@type": "Country", "name": "Brasil" }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/atrevaseciadeteatro/"
+        ],
+        "knowsAbout": [
+          "Teatro",
+          "Palhaçaria",
+          "Contação de histórias",
+          "Educação das Relações Étnico-Raciais",
+          "Literatura",
+          "Oficinas de teatro e escrita criativa"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://companhiadeteatroatrevase.com/#site",
+        "url": "https://companhiadeteatroatrevase.com/",
+        "name": "Atreva-se Companhia de Teatro",
+        "inLanguage": "pt-BR",
+        "publisher": { "@id": "https://companhiadeteatroatrevase.com/#companhia" }
       }
-
-      .hero {
-        padding: 44px 0 48px;
-        gap: 36px;
-      }
-
-      .floating-tag {
-        position: static;
-        margin-top: 14px;
-      }
-
-      .caps-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .spotlight {
-        padding: 28px;
-      }
-
-      .nav-links {
-        display: none;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .caps-grid,
-      .prompts-grid {
-        grid-template-columns: 1fr;
-      }
-
-      section {
-        padding: 52px 0;
-      }
-
-      .cta-banner {
-        padding: 38px 22px;
-      }
-
-      .hero-actions .btn {
-        width: 100%;
-      }
-    }
-  </style>
+    ]
+  }
+  </script>
 </head>
 <body>
-  <div class="bg-blobs" aria-hidden="true">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-  </div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
 
-  <!-- Cabeçalho -->
-  <header>
-    <div class="container nav">
-      <a href="#topo" class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
-          </svg>
-        </span>
-        OpenCode
+  <header class="site-header" id="topo">
+    <div class="container header__inner">
+      <a class="brand" href="#inicio" aria-label="Atreva-se Companhia de Teatro — voltar ao início">
+        <img src="assets/img/logo-atrevase.png" width="760" height="218" alt="Atreva-se Companhia de Teatro" fetchpriority="high">
       </a>
 
-      <ul class="nav-links">
-        <li><a href="#novo-site">Seu novo site</a></li>
-        <li><a href="#capacidades">O que eu faço</a></li>
-        <li><a href="#exemplos">Exemplos</a></li>
-        <li><a href="#duvidas">Dúvidas</a></li>
-      </ul>
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#companhia" data-spy="companhia">A companhia</a></li>
+          <li><a href="#espetaculos" data-spy="espetaculos">Espetáculos</a></li>
+          <li><a href="#lendas" data-spy="lendas">Lendas Africanas</a></li>
+          <li><a href="#sarau" data-spy="sarau">Sarau</a></li>
+          <li><a href="#servicos" data-spy="servicos">Para contratar</a></li>
+        </ul>
+      </nav>
 
-      <a href="#comecar" class="btn btn-primary btn-sm">Quero começar</a>
+      <a class="btn btn--ink btn--sm header__cta" href="#contato">Fale com a gente</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menu de navegação" id="menu-toggle">
+        <span></span>
+        <span></span>
+      </button>
     </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Navegação móvel">
+      <ul>
+        <li><a class="mobile-nav__link" href="#inicio">Início <span>01</span></a></li>
+        <li><a class="mobile-nav__link" href="#companhia">A companhia <span>02</span></a></li>
+        <li><a class="mobile-nav__link" href="#espetaculos">Espetáculos <span>03</span></a></li>
+        <li><a class="mobile-nav__link" href="#lendas">Lendas Africanas <span>04</span></a></li>
+        <li><a class="mobile-nav__link" href="#sarau">Sarau dxs Atrevidxs <span>05</span></a></li>
+        <li><a class="mobile-nav__link" href="#servicos">Para contratar <span>06</span></a></li>
+        <li><a class="mobile-nav__link" href="#equipe">Equipe <span>07</span></a></li>
+        <li><a class="mobile-nav__link" href="#diario">Diário de palco <span>08</span></a></li>
+        <li><a class="mobile-nav__link" href="#contato">Contato <span>09</span></a></li>
+      </ul>
+      <div class="mobile-nav__foot">
+        <a class="btn btn--amber" href="#contato">Levar a Atreva-se para meu evento</a>
+      </div>
+    </nav>
   </header>
 
-  <main id="topo">
-    <!-- Hero -->
-    <section class="container hero">
-      <div>
-        <div class="pill">
-          <span class="pill-dot"></span>
-          Explicado sem termos difíceis
-        </div>
-        <h1>
-          Pense em mim como um <span class="highlight">parceiro que faz acontecer</span> no seu computador.
-        </h1>
-        <p class="hero-text">
-          O OpenCode não serve só para responder perguntas. Você me conta sua ideia em português normal e eu crio seu novo site, preparo imagens e vídeos, organizo arquivos, pesquiso na internet e automatizo tarefas chatas — tudo passo a passo com você.
-        </p>
+  <div class="grain" aria-hidden="true"></div>
 
-        <div class="hero-actions">
-          <a href="#novo-site" class="btn btn-primary">Ver como faço seu site</a>
-          <a href="#capacidades" class="btn btn-secondary">Descobrir tudo o que faço</a>
-        </div>
-
-        <div class="hero-trust">
-          <span>
-            <i class="check-icon">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </i>
-            Zero experiência técnica necessária
-          </span>
-          <span>
-            <i class="check-icon">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </i>
-            Você acompanha e aprova cada mudança
-          </span>
-        </div>
-      </div>
-
-      <!-- Cartão visual de conversa -->
-      <div class="hero-card" aria-label="Exemplo de conversa com o OpenCode">
-        <div class="chat-header">
-          <div class="chat-dots"><i></i><i></i><i></i></div>
-          <span class="chat-status">Mão na massa</span>
-        </div>
-
-        <div class="bubble bubble-user">
-          “Quero um site bonito para divulgar meu trabalho, com cores claras, fotos e botão para me chamar no WhatsApp.”
-        </div>
-
-        <div class="bubble bubble-ai">
-          Adorei a ideia! Já comecei a montar para você:
-          <div class="mini-steps">
-            <div class="mini-step">
-              <span class="mini-badge ic-purple">1</span>
-              Criei o visual bonito e adaptável ao celular
-            </div>
-            <div class="mini-step">
-              <span class="mini-badge ic-peach">2</span>
-              Escrevi os textos e coloquei o botão do WhatsApp
-            </div>
-            <div class="mini-step">
-              <span class="mini-badge ic-mint">3</span>
-              Abri para você ver como ficou e ajustar o que quiser
-            </div>
-          </div>
-        </div>
-
-        <div class="floating-tag">
-          <span class="mini-badge ic-amber" style="width:30px;height:30px;border-radius:10px;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-          </span>
-          Do rascunho até pronto para mostrar ao mundo
-        </div>
-      </div>
-    </section>
-
-    <!-- Destaque: Seu novo site -->
-    <section id="novo-site" class="container reveal">
-      <div class="spotlight">
-        <div>
-          <span class="section-label">Seu objetivo principal</span>
-          <h2>Como vamos tirar o seu novo site do papel</h2>
-          <p class="lead">
-            Você não precisa saber o que é HTML, CSS ou servidor. Basta me dizer o que você faz, quem quer alcançar e qual clima deseja passar. Eu cuido da parte técnica e mostro tudo funcionando na tela.
+  <main id="conteudo">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <img class="hero__pattern" src="assets/img/fitas-atrevase.png" width="300" height="1116" alt="" aria-hidden="true">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="hero__eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Companhia de Teatro Atreva-se</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>Santa Maria/RS</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>desde 2014</span>
           </p>
-
-          <div class="site-perks">
-            <div class="site-perk">
-              <span class="check-icon" style="margin-top:2px;">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
-              <div>
-                <strong>Bonito no computador e no celular</strong>
-                <span>Páginas modernas que se ajustam sozinhas em qualquer tela.</span>
-              </div>
-            </div>
-            <div class="site-perk">
-              <span class="check-icon" style="margin-top:2px;">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
-              <div>
-                <strong>Textos, imagens e cores sob medida</strong>
-                <span>Posso ajudar a escrever os textos, criar artes exclusivas e escolher uma paleta harmônica.</span>
-              </div>
-            </div>
-            <div class="site-perk">
-              <span class="check-icon" style="margin-top:2px;">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
-              <div>
-                <strong>Ajustes quantas vezes você quiser</strong>
-                <span>“Aumenta essa fonte”, “troca para azul”, “coloca mais um depoimento” — é só pedir.</span>
-              </div>
-            </div>
+          <h1 class="hero__title" id="hero-title">Teatro que <em>atreve.</em><br>Histórias que <em class="em-pink">ficam.</em></h1>
+          <p class="hero__lead">Há 12 anos, levamos teatro adulto e infantil, palhaçaria, contação de histórias e literatura para palcos, ruas, escolas e feiras do livro — com o corpo inteiro e o coração aberto.</p>
+          <div class="hero__actions">
+            <a class="btn btn--amber" href="#espetaculos">
+              Conheça os espetáculos
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--outline-light" href="#contato">Levar para meu evento</a>
           </div>
-        </div>
-
-        <div class="steps-timeline">
-          <div class="step-card">
-            <div class="step-num">1</div>
-            <div>
-              <h3>Conversamos sobre a sua ideia</h3>
-              <p>Você explica seu projeto com suas próprias palavras. Se quiser, pode mandar referências de sites que gosta ou um rabisco no papel.</p>
-            </div>
-          </div>
-          <div class="step-card">
-            <div class="step-num">2</div>
-            <div>
-              <h3>Eu construo a primeira versão</h3>
-              <p>Organizo as seções, o visual, os botões de contato e deixo tudo funcionando dentro da pasta do seu projeto.</p>
-            </div>
-          </div>
-          <div class="step-card">
-            <div class="step-num">3</div>
-            <div>
-              <h3>Você olha e pede melhorias</h3>
-              <p>Abro o site para você navegar, testar botões e ver se está do seu jeito. Mudamos cores, frases e fotos rapidinho.</p>
-            </div>
-          </div>
-          <div class="step-card">
-            <div class="step-num">4</div>
-            <div>
-              <h3>Preparamos para colocar no ar</h3>
-              <p>Quando você aprovar, te guio passo a passo para publicar na internet com o seu endereço e deixar tudo pronto para receber visitas.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Todas as capacidades -->
-    <section id="capacidades" class="container reveal">
-      <div class="section-head">
-        <span class="section-label">Muito além de sites</span>
-        <h2>Tudo o que mais eu sou capaz de fazer por você</h2>
-        <p>
-          Pense no OpenCode como uma caixa de ferramentas inteligente dentro do mesmo lugar. Sempre que surgir uma tarefa no computador, vale perguntar se eu consigo ajudar.
-        </p>
-      </div>
-
-      <div class="caps-grid">
-        <article class="cap-card">
-          <div class="icon-box ic-peach">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-          </div>
-          <h3>Criar e editar imagens</h3>
-          <p>Gero ilustrações, banners para o site, capas para redes sociais, fundos elegantes ou altero fotos que você já tem.</p>
-          <div class="cap-example"><strong>Exemplo:</strong> “Cria uma imagem delicada para o banner principal do meu site.”</div>
-        </article>
-
-        <article class="cap-card">
-          <div class="icon-box ic-rose">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
-          </div>
-          <h3>Gerar vídeos curtos</h3>
-          <p>Transformo uma ideia ou uma foto sua em um vídeo curto para apresentações, redes sociais ou fundo animado de páginas.</p>
-          <div class="cap-example"><strong>Exemplo:</strong> “Faz um vídeo curtinho de apresentação usando esta foto.”</div>
-        </article>
-
-        <article class="cap-card">
-          <div class="icon-box ic-mint">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-          </div>
-          <h3>Organizar arquivos e pastas</h3>
-          <p>Arrumo pastas bagunçadas, renomeio dezenas de arquivos de uma vez, crio planilhas, relatórios e documentos prontinhos.</p>
-          <div class="cap-example"><strong>Exemplo:</strong> “Separa estes arquivos por mês e renomeia tudo de forma organizada.”</div>
-        </article>
-
-        <article class="cap-card">
-          <div class="icon-box ic-sky">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
-          </div>
-          <h3>Pesquisar e resumir tudo</h3>
-          <p>Busco informações atualizadas na internet, leio páginas, PDFs e imagens e te entrego um resumo claro, direto ao ponto.</p>
-          <div class="cap-example"><strong>Exemplo:</strong> “Resume este PDF e destaca o que é mais importante para mim.”</div>
-        </article>
-
-        <article class="cap-card">
-          <div class="icon-box ic-purple">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/><path d="M12 18v2"/><path d="M9 10l2 2 4-4"/></svg>
-          </div>
-          <h3>Abrir e testar no navegador</h3>
-          <p>Mostro arquivos e sites direto no navegador do app, clico em botões, tiro capturas de tela e confiro se está tudo funcionando.</p>
-          <div class="cap-example"><strong>Exemplo:</strong> “Abre meu site e verifica se o formulário e os links funcionam.”</div>
-        </article>
-
-        <article class="cap-card">
-          <div class="icon-box ic-amber">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
-          </div>
-          <h3>Automatizar e lembrar</h3>
-          <p>Posso agendar tarefas repetitivas, criar lembretes e verificar algo em horários combinados para você não precisar lembrar de tudo.</p>
-          <div class="cap-example"><strong>Exemplo:</strong> “Toda segunda de manhã, me lembra de revisar a pauta da semana.”</div>
-        </article>
-
-        <article class="cap-card">
-          <div class="icon-box ic-purple">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-          </div>
-          <h3>Criar pequenas ferramentas</h3>
-          <p>Precisa de uma calculadora personalizada, controle financeiro simples, agenda ou lista de orçamento? Eu construo sob medida.</p>
-          <div class="cap-example"><strong>Exemplo:</strong> “Faz uma calculadora simples para eu orçar meus serviços.”</div>
-        </article>
-
-        <article class="cap-card">
-          <div class="icon-box ic-mint">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <h3>Trabalhar em equipe</h3>
-          <p>Quando a tarefa é grande, posso dividir o trabalho com outros ajudantes internos ao mesmo tempo para entregar mais rápido.</p>
-          <div class="cap-example"><strong>Exemplo:</strong> “Enquanto monta o site, pesquisa referências de cores e textos.”</div>
-        </article>
-
-        <article class="cap-card">
-          <div class="icon-box ic-sky">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="M4.93 19.07l2.83-2.83"/><path d="M16.24 7.76l2.83-2.83"/></svg>
-          </div>
-          <h3>Conectar e melhorar o que existe</h3>
-          <p>Consigo revisar projetos antigos, corrigir problemas, atualizar conteúdos e até me conectar com ferramentas externas que você já usa.</p>
-          <div class="cap-example"><strong>Exemplo:</strong> “Dá uma olhada nessa página antiga e deixa ela com cara nova.”</div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Comparação rápida -->
-    <section class="container reveal">
-      <div class="section-head">
-        <span class="section-label">Por que é diferente</span>
-        <h2>Chat comum vs. OpenCode</h2>
-        <p>A grande diferença é que você não precisa ficar copiando e colando respostas para fazer as coisas acontecerem.</p>
-      </div>
-
-      <div class="compare-box">
-        <div class="compare-card compare-old">
-          <span class="compare-tag tag-muted">Chat de IA comum</span>
-          <h3>Te explica como fazer</h3>
-          <ul class="compare-list">
-            <li><span>•</span> Te entrega um monte de texto e código solto para você se virar.</li>
-            <li><span>•</span> Você precisa criar pastas, salvar arquivos e testar tudo sozinha.</li>
-            <li><span>•</span> Quando dá algum erro, fica difícil saber onde mexer.</li>
+          <ul class="hero__tags" aria-label="Áreas de atuação">
+            <li>Teatro adulto</li>
+            <li>Infantil e infantojuvenil</li>
+            <li>Palhaçaria</li>
+            <li>Contação de histórias</li>
+            <li>Oficinas</li>
+            <li>Sarau literário</li>
           </ul>
         </div>
 
-        <div class="compare-card compare-new">
-          <span class="compare-tag tag-accent">OpenCode</span>
-          <h3>Faz junto com você</h3>
-          <ul class="compare-list">
-            <li><span>✦</span> Cria e edita os arquivos reais direto na pasta do seu projeto.</li>
-            <li><span>✦</span> Testa, abre no navegador, confere o visual e corrige problemas.</li>
-            <li><span>✦</span> Continua de onde parou e adapta tudo conforme você pede.</li>
+        <div class="hero__art">
+          <figure class="hero__frame">
+            <img src="assets/img/hero-contos-ananse.jpg" width="1000" height="1250" alt="Três atores em cena de Contos de Ananse, com figurinos inspirados na cultura afro-brasileira, diante de um grande cenário vermelho em forma de árvore Baobá." fetchpriority="high" decoding="async">
+          </figure>
+          <figure class="hero__frame-small">
+            <img src="assets/img/hero-desconcerto.jpg" width="640" height="640" alt="Palhaço de nariz vermelho canta e toca violão em cena do Desconcerto Palhacístico Musical." loading="lazy" decoding="async">
+          </figure>
+          <div class="hero__badge" aria-hidden="true">
+            <svg class="badge-ring" viewBox="0 0 120 120" focusable="false">
+              <defs><path id="badge-circle" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
+              <text><textPath href="#badge-circle" startOffset="0">TEATRO · PALHAÇARIA · HISTÓRIAS · DESDE 2014 · </textPath></text>
+            </svg>
+            <img class="badge-symbol" src="assets/img/simbolo-atrevase.png" width="600" height="600" alt="">
+          </div>
+          <p class="hero__caption">Contos de Ananse · Foto: Karina Maia Dick</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa rolante -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__group">
+          <span>Teatro adulto</span><i>✦</i><span>Infantil</span><i>✦</i><span>Palhaçaria</span><i>✦</i><span>Contação de histórias</span><i>✦</i><span>Oficinas e formação</span><i>✦</i><span>Sarau literário</span><i>✦</i><span>Feiras do livro</span><i>✦</i><span>Música ao vivo</span><i>✦</i>
+        </div>
+        <div class="ticker__group">
+          <span>Teatro adulto</span><i>✦</i><span>Infantil</span><i>✦</i><span>Palhaçaria</span><i>✦</i><span>Contação de histórias</span><i>✦</i><span>Oficinas e formação</span><i>✦</i><span>Sarau literário</span><i>✦</i><span>Feiras do livro</span><i>✦</i><span>Música ao vivo</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+    <!-- ===================== 01 · A COMPANHIA ===================== -->
+    <section class="section about" id="companhia" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about__grid">
+          <div class="about__text reveal">
+            <p class="eyebrow"><span class="eyebrow__num" style="--c: var(--magenta-deep)">01</span> A companhia</p>
+            <h2 class="section-title" id="about-title">Talentos que não cabem <em>numa só caixa.</em></h2>
+            <p class="lead">A Atreva-se Companhia de Teatro nasceu em 2014, em Santa Maria, pelas mãos da produtora cultural, atriz e palhaça <strong>Karina Maia Dick</strong>.</p>
+            <p>De lá para cá, virou um coletivo de artistas que se reinventa a cada montagem: do drama adulto à palhaçaria, da contação de histórias ao sarau literário. Nossos espetáculos circulam por teatros, escolas públicas, ruas, feiras do livro e festivais — dentro e fora do Rio Grande do Sul — com o mesmo compromisso: arte de qualidade, acessível e enraizada na nossa gente.</p>
+            <p>Em 2018 criamos o projeto <strong>Lendas Africanas nas Escolas</strong>; em 2014, o <strong>Sarau dxs Atrevidxs</strong>, reconhecido como Ponto de Cultura pelo Ministério da Cultura. E a roda não para de girar.</p>
+            <ul class="chips" aria-label="Frentes de atuação">
+              <li>Teatro adulto e infantojuvenil</li>
+              <li>Palhaçaria</li>
+              <li>Contação de histórias</li>
+              <li>Literatura e sarau</li>
+              <li>Oficinas e formação</li>
+            </ul>
+          </div>
+
+          <div class="about__visual reveal">
+            <figure class="photo-card photo-card--tilt">
+              <img src="assets/img/sobre-desconcerto.jpg" width="1000" height="750" alt="Dois palhaços em cena do Desconcerto Palhacístico Musical, sob luz azul e com figurinos coloridos." loading="lazy" decoding="async">
+              <figcaption>Desconcerto · Foto: Ronald Mendes</figcaption>
+            </figure>
+            <blockquote class="pull-card">
+              <p>“A arte é feita com e para a comunidade — e todo mundo entra na roda.”</p>
+              <cite>Nosso jeito de fazer teatro</cite>
+            </blockquote>
+          </div>
+        </div>
+
+        <ul class="stats reveal" aria-label="A Atreva-se em números">
+          <li>
+            <strong style="--c: var(--magenta-deep)">2014</strong>
+            <span>ano de fundação, em Santa Maria/RS</span>
+          </li>
+          <li>
+            <strong style="--c: var(--indigo)">+10 mil</strong>
+            <span>crianças e adultos já assistiram a Kiriku em 10 anos de circulação</span>
+          </li>
+          <li>
+            <strong style="--c: var(--olive-deep)">50+</strong>
+            <span>instituições públicas de ensino atendidas por Kiriku no RS</span>
+          </li>
+          <li>
+            <strong class="stat-word" style="--c: var(--vermilion-deep)">Ponto de Cultura</strong>
+            <span>reconhecimento do Ministério da Cultura ao Sarau dxs Atrevidxs</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== 02 · ESPETÁCULOS ===================== -->
+    <section class="section shows" id="espetaculos" aria-labelledby="shows-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__num" style="--c: var(--vermilion-deep)">02</span> Em cartaz</p>
+            <h2 class="section-title" id="shows-title">Histórias para todas as idades <em>e todas as coragens.</em></h2>
+          </div>
+          <p class="section-head__note">Do drama que aperta o peito à palhaçaria que solta a gargalhada: escolha por onde entrar. Depois chame a produção — a gente leva o espetáculo até você.</p>
+        </header>
+
+        <div class="filters" role="group" aria-label="Filtrar espetáculos por público">
+          <button class="filter is-active" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+          <button class="filter" type="button" data-filter="adulto" aria-pressed="false">Adulto</button>
+          <button class="filter" type="button" data-filter="infantil" aria-pressed="false">Infantil</button>
+          <button class="filter" type="button" data-filter="infantojuvenil" aria-pressed="false">Infantojuvenil</button>
+          <span class="filters__count" id="filters-count" aria-live="polite">7 espetáculos</span>
+        </div>
+
+        <ul class="show-grid" id="show-grid">
+          <li class="show-card reveal" data-category="adulto">
+            <article class="show-card__inner">
+              <div class="show-card__media">
+                <img src="assets/img/show-sossego.jpg" width="900" height="675" alt="Cena do espetáculo Sossego: um músico com violão e uma mulher de roupa colorida atuam em um palco de madeira." loading="lazy" decoding="async">
+                <span class="tag tag--adulto">Adulto · 16 anos</span>
+              </div>
+              <div class="show-card__body">
+                <h3 class="show-card__title">Sossego</h3>
+                <p class="show-card__meta">2026 · texto e direção de Karina Maia</p>
+                <p class="show-card__teaser">Um casal na periferia, um revólver escondido e uma crise que abala tudo o que parecia sossegado.</p>
+                <button class="link-btn" type="button" data-dialog="dialog-sossego" aria-haspopup="dialog">Ver ficha completa <span aria-hidden="true">↗</span></button>
+              </div>
+            </article>
+          </li>
+
+          <li class="show-card reveal" data-category="infantil">
+            <article class="show-card__inner">
+              <div class="show-card__media">
+                <img src="assets/img/show-desconcerto.jpg" width="900" height="675" alt="Palhaço de nariz vermelho e figurino vinho canta ao microfone em cena do Desconcerto Palhacístico Musical." loading="lazy" decoding="async">
+                <span class="tag tag--infantil">Infantil · Livre</span>
+              </div>
+              <div class="show-card__body">
+                <h3 class="show-card__title">Desconcerto Palhacístico Musical</h3>
+                <p class="show-card__meta">Desde 2022 · para infâncias de todas as idades</p>
+                <p class="show-card__teaser">Tixa Lagartixa, Adroaldo e Padunt’zzz cantam, tocam ao vivo e fazem a plateia inteira gargalhar.</p>
+                <button class="link-btn" type="button" data-dialog="dialog-desconcerto" aria-haspopup="dialog">Ver ficha completa <span aria-hidden="true">↗</span></button>
+              </div>
+            </article>
+          </li>
+
+          <li class="show-card reveal" data-category="infantil">
+            <article class="show-card__inner">
+              <div class="show-card__media">
+                <img src="assets/img/show-kiriku.jpg" width="900" height="675" alt="Quatro atores negros em cena de Kiriku, com figurinos e adereços inspirados na cultura afro-brasileira e um cenário de palha." loading="lazy" decoding="async">
+                <span class="tag tag--infantil">Infantil · Livre</span>
+              </div>
+              <div class="show-card__body">
+                <h3 class="show-card__title">Kiriku: A Lenda do Menino Guerreiro</h3>
+                <p class="show-card__meta">10 anos em circulação · +10 mil espectadores</p>
+                <p class="show-card__teaser">Protagonismo negro e cultura afro-brasileira em cena para contribuir com a Lei 10.639/03 nas escolas.</p>
+                <button class="link-btn" type="button" data-dialog="dialog-kiriku" aria-haspopup="dialog">Ver ficha completa <span aria-hidden="true">↗</span></button>
+              </div>
+            </article>
+          </li>
+
+          <li class="show-card reveal" data-category="infantil">
+            <article class="show-card__inner">
+              <div class="show-card__media">
+                <img src="assets/img/show-contos-ananse.jpg" width="900" height="675" alt="Bailarina de saia vermelha em movimento diante de um cenário vermelho em forma de árvore Baobá, em Contos de Ananse." loading="lazy" decoding="async">
+                <span class="tag tag--infantil">Infantil · Livre</span>
+              </div>
+              <div class="show-card__body">
+                <h3 class="show-card__title">Contos de Ananse</h3>
+                <p class="show-card__meta">Desde 2023 · Melhor Espetáculo Infantil no XXXII Festivale</p>
+                <p class="show-card__teaser">Quatro contadores, uma fogueira e as histórias de Ananse e dos Ibejis embaladas por ritmos brasileiros.</p>
+                <button class="link-btn" type="button" data-dialog="dialog-ananse" aria-haspopup="dialog">Ver ficha completa <span aria-hidden="true">↗</span></button>
+              </div>
+            </article>
+          </li>
+
+          <li class="show-card reveal" data-category="infantojuvenil">
+            <article class="show-card__inner">
+              <div class="show-card__media">
+                <img src="assets/img/show-memorias.jpg" width="900" height="675" alt="Duas atrizes com figurinos coloridos e saias rodadas sorriem durante a contação Memórias de Céu e Terra." loading="lazy" decoding="async">
+                <span class="tag tag--infantojuvenil">Infantojuvenil</span>
+              </div>
+              <div class="show-card__body">
+                <h3 class="show-card__title">Memórias de Céu e Terra</h3>
+                <p class="show-card__meta">Desde 2024 · contação de histórias</p>
+                <p class="show-card__teaser">Lendas de povos originários da América Latina, a partir do livro de Eduardo Galeano, para os anos finais do Fundamental.</p>
+                <button class="link-btn" type="button" data-dialog="dialog-memorias" aria-haspopup="dialog">Ver ficha completa <span aria-hidden="true">↗</span></button>
+              </div>
+            </article>
+          </li>
+
+          <li class="show-card reveal" data-category="infantojuvenil">
+            <article class="show-card__inner">
+              <div class="show-card__media">
+                <img src="assets/img/show-blau.jpg" width="900" height="675" alt="Dois atores caracterizados com roupas e adereços do folclore gaúcho contracenam em via de paralelepípedos, diante de uma parede azul." loading="lazy" decoding="async">
+                <span class="tag tag--infantojuvenil">Infantojuvenil</span>
+              </div>
+              <div class="show-card__body">
+                <h3 class="show-card__title">Blau Nunes e as Sete Provas da Salamanca do Jarau</h3>
+                <p class="show-card__meta">Estreia 2025 · direção de Karina Maia</p>
+                <p class="show-card__teaser">Uma viagem pelo imaginário gaúcho de Simões Lopes Neto, entre provas, assombros e coragem.</p>
+                <button class="link-btn" type="button" data-dialog="dialog-blau" aria-haspopup="dialog">Ver ficha completa <span aria-hidden="true">↗</span></button>
+              </div>
+            </article>
+          </li>
+
+          <li class="show-card reveal" data-category="infantil">
+            <article class="show-card__inner">
+              <div class="show-card__media">
+                <img src="assets/img/show-livronio.jpg" width="900" height="675" alt="O palhaço Livrônio, de roupa branca e cabelo espetado, mostra um livro aberto para crianças sentadas no chão de um palco." loading="lazy" decoding="async">
+                <span class="tag tag--infantil">Infantil · Livre</span>
+              </div>
+              <div class="show-card__body">
+                <h3 class="show-card__title">Livrônio Conta</h3>
+                <p class="show-card__meta">30 min · educação infantil e Fundamental</p>
+                <p class="show-card__teaser">Livrônio saiu magicamente dos livros para contar histórias e brincar com crianças de todas as idades.</p>
+                <button class="link-btn" type="button" data-dialog="dialog-livronio" aria-haspopup="dialog">Ver ficha completa <span aria-hidden="true">↗</span></button>
+              </div>
+            </article>
+          </li>
+
+          <li class="show-card show-card--more reveal" data-category="todos">
+            <article class="show-card__inner">
+              <h3>Mais histórias <em>para levar</em></h3>
+              <p>Outras peças, contações e personagens do repertório, com versões adaptáveis para escolas, feiras do livro, festas e eventos.</p>
+              <ul>
+                <li>Ananse – o primeiro contador de histórias</li>
+                <li>A Lenda do Baobá e da Hiena</li>
+                <li>A Criação de Ayré</li>
+                <li>Hora do Conto</li>
+                <li>(In)formal</li>
+                <li>Estrela do Oriente e A Fábrica Noel Limitada</li>
+                <li>As Aventuras dos Coelhos da Páscoa</li>
+              </ul>
+              <button class="link-btn" type="button" data-interest="Outros espetáculos e contações do repertório" data-assunto="Contratação de espetáculo">Falar com a produção <span aria-hidden="true">→</span></button>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- ===================== FICHAS TÉCNICAS (diálogos) ===================== -->
+    <dialog class="show-dialog" id="dialog-sossego" aria-labelledby="dialog-sossego-title">
+      <div class="show-dialog__box">
+        <button class="dialog-close" type="button" data-close aria-label="Fechar ficha de Sossego"><span aria-hidden="true">×</span></button>
+        <div class="show-dialog__scroll">
+          <div class="show-dialog__media"><img src="assets/img/show-sossego.jpg" width="900" height="675" alt="Cena de Sossego: músico com violão e mulher de roupa colorida em um palco de madeira." loading="lazy"></div>
+          <div class="show-dialog__content">
+            <p class="dialog-tags"><span class="tag tag--adulto">Adulto</span><span class="tag tag--plain">16 anos</span><span class="tag tag--plain">2026</span></p>
+            <h3 id="dialog-sossego-title">Sossego</h3>
+            <p>Sossego e sua companheira Gaúcha vivem na periferia de uma grande cidade. Ele é músico e tenta, sem sucesso, sobreviver de arte; ela faz pequenos bicos para garantir o sustento do casal. Na esperança de receber uma geladeira e para ajudar o amigo Nico Pedra, Sossego esconde um revólver 38 na casa onde vive com Gaúcha. O achado provoca uma crise que abala profundamente a relação dos dois.</p>
+            <h4>Ficha técnica</h4>
+            <dl class="ficha">
+              <div><dt>Texto e direção</dt><dd>Karina Maia</dd></div>
+              <div><dt>Elenco</dt><dd>Gelton Quadros, Karina Maia, Alisson Barbosa e Zezé Vivian</dd></div>
+              <div><dt>Iluminação</dt><dd>Marcos Caye</dd></div>
+              <div><dt>Produção e realização</dt><dd>Atreva-se Cia de Teatro e Teatro no Buraco</dd></div>
+              <div><dt>Apoio</dt><dd>Ateliê da Estação e Brique da Vila Belga</dd></div>
+              <div><dt>Financiamento</dt><dd>Prefeitura de Santa Maria e Theatro Treze de Maio — Edital de Ocupação nº 001/2025</dd></div>
+            </dl>
+            <p class="dialog-note">Estreou em 16 de julho de 2026, no Theatro Treze de Maio (Santa Maria/RS). No 25º Festival de Teatro de Rosário do Sul, Zezé Vivian recebeu indicação de melhor ator coadjuvante por Nico Pedra.</p>
+            <div class="dialog-actions">
+              <button class="btn btn--amber" type="button" data-interest="Espetáculo Sossego" data-assunto="Contratação de espetáculo">Quero no meu evento</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="show-dialog" id="dialog-desconcerto" aria-labelledby="dialog-desconcerto-title">
+      <div class="show-dialog__box">
+        <button class="dialog-close" type="button" data-close aria-label="Fechar ficha do Desconcerto Palhacístico Musical"><span aria-hidden="true">×</span></button>
+        <div class="show-dialog__scroll">
+          <div class="show-dialog__media"><img src="assets/img/show-desconcerto.jpg" width="900" height="675" alt="Palhaço de nariz vermelho canta ao microfone em cena do Desconcerto Palhacístico Musical." loading="lazy"></div>
+          <div class="show-dialog__content">
+            <p class="dialog-tags"><span class="tag tag--infantil">Infantil</span><span class="tag tag--plain">Livre</span><span class="tag tag--plain">Desde 2022</span></p>
+            <h3 id="dialog-desconcerto-title">Desconcerto Palhacístico Musical</h3>
+            <p>A palhaça Tixa Lagartixa e os palhaços Adroaldo e Padunt’zzz tocam e cantam ao vivo cantigas infantis de domínio público e músicas autorais. Crianças de todas as idades são convidadas a cantar músicas românticas, engraçadas e até assustadoras — e a gargalhar com as gags de palhaçaria. Um espetáculo para infâncias de todas as idades!</p>
+            <h4>Ficha técnica</h4>
+            <dl class="ficha">
+              <div><dt>Elenco</dt><dd>Karina Maia (Tixa Lagartixa), Marcos Caye (Adroaldo) e Bruno Schultz (Padunt’zzz)</dd></div>
+              <div><dt>Música</dt><dd>Voz, violão e percussão ao vivo — cantigas de domínio público e composições autorais</dd></div>
+              <div><dt>Produção</dt><dd>Atreva-se Cia de Teatro</dd></div>
+              <div><dt>Fotos</dt><dd>Ronald Mendes</dd></div>
+            </dl>
+            <p class="dialog-note">Depois da estreia em 2022, já passou pelo Theatro Treze de Maio (Palco Treze para Crianças), por feiras do livro em São Sepé, Itaqui, Alegrete e Sant’Ana do Livramento, por escolas, festas de aniversário das cidades, Dias das Crianças e Natais no interior do RS.</p>
+            <div class="dialog-actions">
+              <button class="btn btn--amber" type="button" data-interest="Espetáculo Desconcerto Palhacístico Musical" data-assunto="Contratação de espetáculo">Quero no meu evento</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="show-dialog" id="dialog-kiriku" aria-labelledby="dialog-kiriku-title">
+      <div class="show-dialog__box">
+        <button class="dialog-close" type="button" data-close aria-label="Fechar ficha de Kiriku"><span aria-hidden="true">×</span></button>
+        <div class="show-dialog__scroll">
+          <div class="show-dialog__media"><img src="assets/img/show-kiriku.jpg" width="900" height="675" alt="Elenco de Kiriku em cena, com figurinos e adereços inspirados na cultura afro-brasileira." loading="lazy"></div>
+          <div class="show-dialog__content">
+            <p class="dialog-tags"><span class="tag tag--infantil">Infantil</span><span class="tag tag--plain">Livre</span><span class="tag tag--plain">10 anos</span></p>
+            <h3 id="dialog-kiriku-title">Kiriku: A Lenda do Menino Guerreiro</h3>
+            <p>Há 10 anos, Kiriku é uma das primeiras peças do interior do Rio Grande do Sul voltada ao público infantil a colocar atores negros no centro da cena, com elenco majoritariamente negro. A montagem traz vestimentas, cantos, ritmos, mitologias e outros elementos da cultura afro-brasileira — contribuindo para efetivar a Lei 10.639/2003 e a Educação das Relações Étnico-Raciais nas escolas.</p>
+            <h4>Ficha técnica</h4>
+            <dl class="ficha">
+              <div><dt>Direção e concepção</dt><dd>Marcos Caye Lara</dd></div>
+              <div><dt>Elenco</dt><dd>Thayná Máximo, Gelton Quadros, Victória Leal e Bruno Schultz</dd></div>
+              <div><dt>Trilha sonora</dt><dd>Bruno Schultz e Gelton Quadros</dd></div>
+              <div><dt>Cenário</dt><dd>Marcos Caye e Rusha</dd></div>
+              <div><dt>Figurinos</dt><dd>Bruno Rodrigues</dd></div>
+              <div><dt>Cabelos</dt><dd>Paola Rosa Afro Hair</dd></div>
+              <div><dt>Design</dt><dd>Pedro Lucas Bastos Figueiredo</dd></div>
+              <div><dt>Produção</dt><dd>Marcos Caye Lara · assistentes: Karina Maia e Tatiana Barrios</dd></div>
+              <div><dt>Fotos</dt><dd>Pratício Freitas e Paulo Barauna</dd></div>
+            </dl>
+            <p class="dialog-note">Já foi assistida por mais de 10 mil crianças e adultos e atendeu cerca de 50 instituições públicas de ensino no RS. Em 2025 celebrou uma década de circulação com apresentações em seis bairros de Santa Maria e em cidades do interior e do litoral gaúcho.</p>
+            <div class="dialog-actions">
+              <button class="btn btn--amber" type="button" data-interest="Espetáculo Kiriku: A Lenda do Menino Guerreiro" data-assunto="Contratação de espetáculo">Quero no meu evento</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="show-dialog" id="dialog-ananse" aria-labelledby="dialog-ananse-title">
+      <div class="show-dialog__box">
+        <button class="dialog-close" type="button" data-close aria-label="Fechar ficha de Contos de Ananse"><span aria-hidden="true">×</span></button>
+        <div class="show-dialog__scroll">
+          <div class="show-dialog__media"><img src="assets/img/show-contos-ananse.jpg" width="900" height="675" alt="Bailarina de saia vermelha em cena de Contos de Ananse, diante do cenário de árvore Baobá." loading="lazy"></div>
+          <div class="show-dialog__content">
+            <p class="dialog-tags"><span class="tag tag--infantil">Infantil</span><span class="tag tag--plain">Livre</span><span class="tag tag--plain">Desde 2023</span></p>
+            <h3 id="dialog-ananse-title">Contos de Ananse</h3>
+            <p>Inspirado na cena de um povo reunido em torno de uma fogueira, debaixo de um Baobá, o espetáculo apresenta quatro personagens — Itã, Orin, Oriki e Ijó — que contam histórias da tradição oral africana: “Ananse – o primeiro contador de histórias”, em que o homem-aranha liberta as histórias de um baú mágico, e “Quando os Ibejis venceram Iku, a morte”, em que duas crianças gêmeas livram sua aldeia da morte com música.</p>
+            <p>As músicas, compostas pela equipe, passeiam por ritmos brasileiros como rezas de orixás, samba, funk, hip hop, carimbó e música gaúcha.</p>
+            <h4>Ficha técnica</h4>
+            <dl class="ficha">
+              <div><dt>Elenco</dt><dd>Thayná Máximo (Itã), Bruno Schultz (Orin), Gelton Quadros (Oriki) e Victória Leal (Ijó) — estreia com Filipe Maramba</dd></div>
+              <div><dt>Direção</dt><dd>Marcos Caye</dd></div>
+              <div><dt>Músicas</dt><dd>Compostas pela equipe do espetáculo</dd></div>
+              <div><dt>Projeto</dt><dd>Lendas Africanas nas Escolas — contemplado no FAC Artes de Espetáculo (SEDAC-RS), produção Casa das Artes</dd></div>
+              <div><dt>Fotos</dt><dd>Karina Maia Dick</dd></div>
+            </dl>
+            <p class="dialog-note">Eleito Melhor Espetáculo na Categoria Infantil no XXXII Festivale – Festival de Teatro do Vale do Paranhana (Rolante/RS), em 2025.</p>
+            <div class="dialog-actions">
+              <button class="btn btn--amber" type="button" data-interest="Espetáculo Contos de Ananse" data-assunto="Contratação de espetáculo">Quero no meu evento</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="show-dialog" id="dialog-memorias" aria-labelledby="dialog-memorias-title">
+      <div class="show-dialog__box">
+        <button class="dialog-close" type="button" data-close aria-label="Fechar ficha de Memórias de Céu e Terra"><span aria-hidden="true">×</span></button>
+        <div class="show-dialog__scroll">
+          <div class="show-dialog__media"><img src="assets/img/show-memorias.jpg" width="900" height="675" alt="Duas atrizes de figurinos coloridos sorriem em cena de Memórias de Céu e Terra." loading="lazy"></div>
+          <div class="show-dialog__content">
+            <p class="dialog-tags"><span class="tag tag--infantojuvenil">Infantojuvenil</span><span class="tag tag--plain">Anos finais do Fundamental</span><span class="tag tag--plain">Desde 2024</span></p>
+            <h3 id="dialog-memorias-title">Memórias de Céu e Terra</h3>
+            <p>Uma contação de histórias que reúne lendas de povos originários — zapotecas, toltecas, guaranis e kaiapós — a partir do livro homônimo do escritor uruguaio Eduardo Galeano. São histórias de povos ancestrais de tempos imemoriais, importantes para reconhecer uma parte pouco explorada da cosmologia da América Latina.</p>
+            <h4>Ficha técnica</h4>
+            <dl class="ficha">
+              <div><dt>Direção e interpretação</dt><dd>Karina Maia Dick e Zezé Vivian</dd></div>
+              <div><dt>Produção</dt><dd>Zezé Vivian</dd></div>
+              <div><dt>Assistência de direção</dt><dd>Marcos Caye</dd></div>
+              <div><dt>Assistência de produção</dt><dd>Karina Maia</dd></div>
+              <div><dt>Público</dt><dd>Crianças dos anos finais do Ensino Fundamental</dd></div>
+              <div><dt>Realização</dt><dd>Projeto contemplado no Funcultura — Edital 04/2024, Artes e Economia Criativa, Secretaria de Cultura de Santa Maria</dd></div>
+              <div><dt>Fotos</dt><dd>Equipe Atreva-se e Dartanhan Baldez Figueiredo</dd></div>
+            </dl>
+            <p class="dialog-note">Estreou em 2024 e já passou por escolas públicas de Santa Maria, pelo Brique da Vila Belga, pela Feira do Livro de Nova Esperança do Sul e pela Feira do Livro de Cachoeira do Sul. No 25º Festival de Teatro de Rosário do Sul, Karina Maia recebeu indicação de melhor atriz por Zoé.</p>
+            <div class="dialog-actions">
+              <button class="btn btn--amber" type="button" data-interest="Contação Memórias de Céu e Terra" data-assunto="Contratação de contação de histórias">Quero no meu evento</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="show-dialog" id="dialog-blau" aria-labelledby="dialog-blau-title">
+      <div class="show-dialog__box">
+        <button class="dialog-close" type="button" data-close aria-label="Fechar ficha de Blau Nunes"><span aria-hidden="true">×</span></button>
+        <div class="show-dialog__scroll">
+          <div class="show-dialog__media"><img src="assets/img/show-blau.jpg" width="900" height="675" alt="Dois atores com roupas e adereços do folclore gaúcho atuam em uma rua de paralelepípedos diante de uma parede azul." loading="lazy"></div>
+          <div class="show-dialog__content">
+            <p class="dialog-tags"><span class="tag tag--infantojuvenil">Infantojuvenil</span><span class="tag tag--plain">Folclore gaúcho</span><span class="tag tag--plain">Estreia 2025</span></p>
+            <h3 id="dialog-blau-title">Blau Nunes e as Sete Provas da Salamanca do Jarau</h3>
+            <p>Inspirada no conto de mesmo nome de Simões Lopes Neto, publicado em <em>Lendas do Sul</em> (1913), a contação convida o público a atravessar o imaginário e o folclore popular gaúcho ao lado de Blau Nunes e das sete provas da Salamanca do Jarau.</p>
+            <h4>Ficha técnica</h4>
+            <dl class="ficha">
+              <div><dt>Direção</dt><dd>Karina Maia</dd></div>
+              <div><dt>Elenco</dt><dd>Thayná Máximo e Zezé Vivian</dd></div>
+              <div><dt>Assessoria técnica</dt><dd>Marcos Caye</dd></div>
+              <div><dt>Estreia</dt><dd>21 de agosto de 2025, na I Semana do Folclore do CTG Tropeiro Serrano — Val de Serra, Júlio de Castilhos/RS</dd></div>
+              <div><dt>Realização</dt><dd>Projeto Val de Serra Cultura (Lei Aldir Blanc / Prefeitura de Júlio de Castilhos) e Atreva-se Cia de Teatro</dd></div>
+            </dl>
+            <p class="dialog-note">Uma história de coragem, encantamento e identidade gaúcha — boa para escolas, feiras do livro, festivais e eventos da cultura popular.</p>
+            <div class="dialog-actions">
+              <button class="btn btn--amber" type="button" data-interest="Espetáculo Blau Nunes e as Sete Provas da Salamanca do Jarau" data-assunto="Contratação de espetáculo">Quero no meu evento</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="show-dialog" id="dialog-livronio" aria-labelledby="dialog-livronio-title">
+      <div class="show-dialog__box">
+        <button class="dialog-close" type="button" data-close aria-label="Fechar ficha de Livrônio Conta"><span aria-hidden="true">×</span></button>
+        <div class="show-dialog__scroll">
+          <div class="show-dialog__media"><img src="assets/img/show-livronio.jpg" width="900" height="675" alt="O palhaço Livrônio mostra um livro aberto para crianças sentadas no chão de um palco." loading="lazy"></div>
+          <div class="show-dialog__content">
+            <p class="dialog-tags"><span class="tag tag--infantil">Infantil</span><span class="tag tag--plain">Livre</span><span class="tag tag--plain">30 min</span></p>
+            <h3 id="dialog-livronio-title">Livrônio Conta</h3>
+            <p>Livrônio Calhamaço Décimo Primeiro Tomo é um personagem que saiu magicamente dos livros para contar histórias e fazer brincadeiras com crianças de todas as idades. Seu enorme cabeção é repleto de ideias — e de milhares de frases guardadas em muitos livros.</p>
+            <h4>Ficha técnica</h4>
+            <dl class="ficha">
+              <div><dt>Atuação</dt><dd>Marcos Caye Lara</dd></div>
+              <div><dt>Público</dt><dd>Educação Infantil e Ensino Fundamental</dd></div>
+              <div><dt>Duração</dt><dd>30 minutos</dd></div>
+              <div><dt>Classificação</dt><dd>Livre</dd></div>
+            </dl>
+            <p class="dialog-note">Já encantou crianças em escolas, projetos de leitura e feiras do livro — entre elas a 45ª Feira do Livro de Camaquã, na Praça Zeca Netto, e as ações do Sarau dxs Atrevidxs – Criando Territórios de Leitura.</p>
+            <div class="dialog-actions">
+              <button class="btn btn--amber" type="button" data-interest="Contação Livrônio Conta" data-assunto="Contratação de contação de histórias">Quero no meu evento</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ===================== 03 · LENDAS AFRICANAS ===================== -->
+    <section class="section lendas" id="lendas" aria-labelledby="lendas-title">
+      <div class="container lendas__grid">
+        <div class="lendas__copy reveal">
+          <p class="eyebrow eyebrow--light"><span class="eyebrow__num" style="--c: var(--amber); --t: var(--ink)">03</span> Lendas Africanas nas Escolas</p>
+          <h2 class="section-title section-title--light" id="lendas-title">Histórias que abrem caminhos <em>para a Lei 10.639/03.</em></h2>
+          <p class="lead">Criado em 2018 por Marcos Caye Lara e Karina Maia Dick, o projeto leva às escolas espetáculos e contações que valorizam a cultura afro-brasileira e africana e fortalecem a Educação das Relações Étnico-Raciais (ERER).</p>
+          <p>Do protagonismo negro em cena à mitologia dos orixás, o repertório já passou por escolas públicas, quilombos, feiras do livro, festivais e mostras — e em 2025 percorreu Pelotas, Rio Grande e São Lourenço do Sul com Kiriku, Contos de Ananse e A Lenda do Baobá e da Hiena.</p>
+          <ul class="lendas__list">
+            <li><strong>Contos de Ananse</strong><span>Melhor Espetáculo Infantil · XXXII Festivale 2025</span></li>
+            <li><strong>Kiriku: A Lenda do Menino Guerreiro</strong><span>10 anos em circulação · +10 mil espectadores · cerca de 50 instituições públicas</span></li>
+            <li><strong>Contações e outras peças</strong><span>Ananse – o primeiro contador de histórias, A Lenda do Baobá e da Hiena, A Criação de Ayré, Hora do Conto e Livrônio Conta</span></li>
+          </ul>
+          <a class="btn btn--amber" href="#contato" data-interest="Lendas Africanas nas Escolas (projeto para escolas)" data-assunto="Projeto cultural ou parceria">Quero levar para minha escola</a>
+        </div>
+
+        <div class="lendas__visual reveal">
+          <figure class="photo-card">
+            <img src="assets/img/lendas-escola.jpg" width="1000" height="750" alt="Crianças sentadas em uma escada de escola, sorrindo e com as mãos no rosto, durante uma atividade de contação de histórias." loading="lazy" decoding="async">
+            <figcaption>Escola em Santa Maria · Foto: acervo</figcaption>
+          </figure>
+          <figure class="photo-card photo-card--small">
+            <img src="assets/img/lendas-contacao.jpg" width="800" height="1000" alt="Atriz contadora de histórias em cena, com vestido laranja, diante de um cenário de árvore feita de palha e um violão." loading="lazy" decoding="async">
+            <figcaption>Contação de histórias · Foto: acervo</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <!-- ===================== 04 · SARAU DXS ATREVIDXS ===================== -->
+    <section class="section sarau" id="sarau" aria-labelledby="sarau-title">
+      <div class="container sarau__grid">
+        <div class="sarau__visual reveal">
+          <figure class="photo-card sarau__photo-a">
+            <img src="assets/img/sarau-poesia.jpg" width="900" height="675" alt="Duas pessoas recitam ao microfone em um sarau, em foto preto e branco, diante de uma faixa do Sarau dxs Atrevidxs." loading="lazy" decoding="async">
+            <figcaption>Sarau dxs Atrevidxs · Foto: acervo</figcaption>
+          </figure>
+          <figure class="photo-card sarau__photo-b">
+            <img src="assets/img/sarau-livro.jpg" width="720" height="900" alt="Escritor segura o livro Sarau dxs Atrevidxs – 10 anos de atrevimentos poéticos diante de um microfone." loading="lazy" decoding="async">
+            <figcaption>Livro dos 10 anos · Foto: acervo</figcaption>
+          </figure>
+        </div>
+
+        <div class="sarau__copy reveal">
+          <p class="eyebrow eyebrow--light"><span class="eyebrow__num" style="--c: var(--paper); --t: var(--magenta-deep)">04</span> Sarau dxs Atrevidxs</p>
+          <h2 class="section-title section-title--light" id="sarau-title">Poesia que virou <em>ponto de cultura.</em></h2>
+          <p class="lead">Desde 3 de maio de 2014, o Sarau dxs Atrevidxs reúne vozes apaixonadas pela palavra em uma roda mensal de poesia, música, lançamento de livros, performance e escuta.</p>
+          <p>Reconhecido como Ponto de Cultura pelo Ministério da Cultura, o coletivo reúne 11 artistas e uma rede de parceiros que leva oficinas de escrita literária, haikai, origami, autopublicação, ERER e contação de histórias a escolas públicas, bairros periféricos e comunidades em situação de vulnerabilidade. Em 2026, foi premiado no Edital nº 004/2026 – Premiações de Pontos de Cultura, de Santa Maria.</p>
+          <div class="sarau__pillars">
+            <div>
+              <span>01</span>
+              <h3>Rodas mensais</h3>
+              <p>Poesia, música, teatro e lançamentos em encontros abertos e itinerantes.</p>
+            </div>
+            <div>
+              <span>02</span>
+              <h3>Oficinas</h3>
+              <p>Escrita literária, haikai, origami, autopublicação, ERER, teatro e contação.</p>
+            </div>
+            <div>
+              <span>03</span>
+              <h3>Publicações</h3>
+              <p>“10 anos de atrevimentos poéticos” (2025), com 33 artistas, e a 2ª coletânea prevista para 2027 pelo selo Atrevimento Editora.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 05 · PARA CONTRATAR ===================== -->
+    <section class="section services" id="servicos" aria-labelledby="services-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__num" style="--c: var(--olive-deep)">05</span> Para contratar</p>
+            <h2 class="section-title" id="services-title">Arte que cabe <em>no seu encontro.</em></h2>
+          </div>
+          <p class="section-head__note">Escolas, feiras do livro, festivais, SESC, prefeituras, empresas ou uma festa especial: a Atreva-se monta o repertório e a mediação sob medida para o seu público.</p>
+        </header>
+
+        <div class="services__grid">
+          <ol class="service-list">
+            <li class="reveal">
+              <span class="service-list__num" style="--c: var(--magenta-deep)" aria-hidden="true">01</span>
+              <div>
+                <h3>Espetáculos</h3>
+                <p>Teatro adulto, infantojuvenil e infantil, com versões para palco, rua e espaços alternativos: de <em>Sossego</em> a <em>Kiriku</em>, de <em>Contos de Ananse</em> ao <em>Desconcerto Palhacístico Musical</em>.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="service-list__num" style="--c: var(--vermilion-deep)" aria-hidden="true">02</span>
+              <div>
+                <h3>Palhaçaria &amp; animações</h3>
+                <p>Tixa Lagartixa, Cenoura Coelha, Senhor Coelho e Senhora Coelha, Livrônio Calhamaço Décimo Primeiro Tomo e Simbad, o marujo — para Páscoa, Natal, festas e eventos.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="service-list__num" style="--c: var(--olive-deep)" aria-hidden="true">03</span>
+              <div>
+                <h3>Contações de histórias</h3>
+                <p>Ananse – o primeiro contador de histórias, A Lenda do Baobá e da Hiena, A Criação de Ayré, Hora do Conto, Memórias de Céu e Terra e Blau Nunes.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="service-list__num" style="--c: var(--indigo)" aria-hidden="true">04</span>
+              <div>
+                <h3>Oficinas e formação</h3>
+                <p>Escrita literária, haikai, origami, autopublicação, ERER, teatro, palhaçaria e contação; acrobacias para todas as idades, com Thayná Máximo; e capacitação para elaboração de projetos culturais, com Marcos Caye.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="service-list__num" style="--c: var(--amber); --t: var(--ink)" aria-hidden="true">05</span>
+              <div>
+                <h3>Eventos literários e mediação</h3>
+                <p>Feiras do livro, festivais, mostras, saraus e ações formativas para escolas, coletivos e comunidades — presenciais ou adaptadas ao seu formato.</p>
+              </div>
+            </li>
+          </ol>
+
+          <aside class="services__aside reveal" aria-label="Experiência e clientes">
+            <figure class="photo-card">
+              <img src="assets/img/oficina-escrita.jpg" width="900" height="675" alt="Participante de uma oficina de escrita literária anota em um caderno, em uma mesa com livros ao fundo." loading="lazy" decoding="async">
+              <figcaption>Oficina de escrita literária · Foto: acervo</figcaption>
+            </figure>
+            <div class="clients">
+              <h3>Quem já chamou a Atreva-se</h3>
+              <p><strong>Prefeituras:</strong> Santa Maria, Santiago, São Vicente do Sul, Júlio de Castilhos, São Sepé, Dilermando de Aguiar, Vila Nova do Sul e Agudo.</p>
+              <p><strong>SESC:</strong> Ijuí, Alegrete, São Borja, Uruguaiana e São Luiz Gonzaga. <strong>Colégios:</strong> Medianeira e Riachuelo.</p>
+              <p><strong>Feiras do Livro:</strong> Alegrete, Sant’Ana do Livramento, Santa Maria, Santiago, São Pedro do Sul, Manoel Viana, Capão do Cipó, São Vicente do Sul e Camaquã.</p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="giro reveal">
+          <div class="giro__head">
+            <h3>Girando <em>o Rio Grande</em></h3>
+            <p>Um pouco do que acontece quando a Atreva-se cai na estrada.</p>
+          </div>
+          <ul class="giro__strip" tabindex="0" aria-label="Galeria de fotos de apresentações pelo Rio Grande do Sul">
+            <li>
+              <figure>
+                <img src="assets/img/giro-tixa.jpg" width="800" height="600" alt="Palhaça Tixa Lagartixa, de figurino colorido, interage com crianças em uma rua de paralelepípedos." loading="lazy" decoding="async">
+                <figcaption>Tixa Lagartixa em ação nas ruas · Foto: acervo</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <img src="assets/img/giro-cenoura.jpg" width="800" height="600" alt="Tixa Lagartixa e a personagem Cenoura Coelha aparecem em uma rua movimentada durante uma apresentação." loading="lazy" decoding="async">
+                <figcaption>Tixa Lagartixa e Cenoura Coelha encontram a criançada · Foto: acervo</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <img src="assets/img/giro-palco.jpg" width="800" height="600" alt="Pequeno palco montado ao ar livre para apresentação de teatro de rua, com público ao redor." loading="lazy" decoding="async">
+                <figcaption>Teatro ao ar livre, com direito a plateia de todas as idades · Foto: acervo</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <img src="assets/img/giro-plateia.jpg" width="800" height="600" alt="Crianças e adultos sentados em um espaço coberto acompanham atentamente uma apresentação." loading="lazy" decoding="async">
+                <figcaption>Plateia atenta em ação cultural comunitária · Foto: acervo</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <img src="assets/img/giro-feira.jpg" width="800" height="600" alt="Quatro pessoas da equipe posam sorrindo ao lado de um cartaz da 51ª Feira do Livro de Santa Maria." loading="lazy" decoding="async">
+                <figcaption>Equipe na 51ª Feira do Livro de Santa Maria · Foto: acervo</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <img src="assets/img/giro-kiriku.jpg" width="800" height="600" alt="Cena de Kiriku: atores com figurinos coloridos e adereços de palha se apresentam em um palco." loading="lazy" decoding="async">
+                <figcaption>Kiriku em cena · Foto: Pratício Freitas</figcaption>
+              </figure>
+            </li>
           </ul>
         </div>
       </div>
     </section>
+    <!-- ===================== 06 · EQUIPE ===================== -->
+    <section class="section team" id="equipe" aria-labelledby="team-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__num" style="--c: var(--indigo)">06</span> Quem faz</p>
+            <h2 class="section-title" id="team-title">Gente que faz <em>o teatro acontecer.</em></h2>
+          </div>
+          <p class="section-head__note">Um coletivo de artistas que se completa a cada montagem, com elenco convidado e uma rede de colaboradores que faz a roda girar.</p>
+        </header>
 
-    <!-- Exemplos clicáveis para copiar -->
-    <section id="exemplos" class="container reveal">
-      <div class="section-head">
-        <span class="section-label">Inspire-se</span>
-        <h2>Pedidos reais que você pode me mandar</h2>
-        <p>Você não precisa falar bonito nem usar palavras técnicas. Escolha um exemplo abaixo e clique em copiar para testar.</p>
-      </div>
-
-      <div class="filter-row" role="tablist" aria-label="Filtrar exemplos por tema">
-        <button class="filter-btn active" data-filter="todos">Todos</button>
-        <button class="filter-btn" data-filter="site">Novo site</button>
-        <button class="filter-btn" data-filter="artes">Artes & Vídeos</button>
-        <button class="filter-btn" data-filter="diaadia">Dia a dia</button>
-        <button class="filter-btn" data-filter="pesquisa">Pesquisa & Ideias</button>
-      </div>
-
-      <div class="prompts-grid">
-        <div class="prompt-card" data-category="site">
-          <div class="prompt-meta"><span class="prompt-cat">Novo site</span></div>
-          <p class="prompt-quote">“Quero criar um site para apresentar meus serviços, com uma página acolhedora, perguntas frequentes e botão direto para o WhatsApp.”</p>
-          <button class="copy-btn" type="button">Copiar pedido</button>
-        </div>
-
-        <div class="prompt-card" data-category="site">
-          <div class="prompt-meta"><span class="prompt-cat">Novo site</span></div>
-          <p class="prompt-quote">“Abre o meu site e me diz se ele está bonito e fácil de usar tanto no computador quanto no celular.”</p>
-          <button class="copy-btn" type="button">Copiar pedido</button>
-        </div>
-
-        <div class="prompt-card" data-category="artes">
-          <div class="prompt-meta"><span class="prompt-cat">Artes & Vídeos</span></div>
-          <p class="prompt-quote">“Cria uma imagem de capa bem leve e elegante, com tons pastel, para eu usar no topo do meu site.”</p>
-          <button class="copy-btn" type="button">Copiar pedido</button>
-        </div>
-
-        <div class="prompt-card" data-category="artes">
-          <div class="prompt-meta"><span class="prompt-cat">Artes & Vídeos</span></div>
-          <p class="prompt-quote">“Gera um vídeo curto de 5 segundos com movimento suave a partir desta foto para deixar meu portfólio mais vivo.”</p>
-          <button class="copy-btn" type="button">Copiar pedido</button>
-        </div>
-
-        <div class="prompt-card" data-category="diaadia">
-          <div class="prompt-meta"><span class="prompt-cat">Dia a dia</span></div>
-          <p class="prompt-quote">“Dá uma olhada nessa pasta cheia de arquivos, organiza tudo em subpastas por assunto e me mostra o que mudou.”</p>
-          <button class="copy-btn" type="button">Copiar pedido</button>
-        </div>
-
-        <div class="prompt-card" data-category="diaadia">
-          <div class="prompt-meta"><span class="prompt-cat">Dia a dia</span></div>
-          <p class="prompt-quote">“Faz uma planilha simples ou página de controle financeiro para eu anotar entradas e saídas do mês.”</p>
-          <button class="copy-btn" type="button">Copiar pedido</button>
-        </div>
-
-        <div class="prompt-card" data-category="pesquisa">
-          <div class="prompt-meta"><span class="prompt-cat">Pesquisa & Ideias</span></div>
-          <p class="prompt-quote">“Pesquisa boas ideias de nomes e slogans para o meu projeto e me explica qual combina mais com um público leve e moderno.”</p>
-          <button class="copy-btn" type="button">Copiar pedido</button>
-        </div>
-
-        <div class="prompt-card" data-category="pesquisa">
-          <div class="prompt-meta"><span class="prompt-cat">Pesquisa & Ideias</span></div>
-          <p class="prompt-quote">“Lê este documento longo e me entrega um resumo em tópicos simples, sem palavras complicadas.”</p>
-          <button class="copy-btn" type="button">Copiar pedido</button>
-        </div>
+        <ul class="team-grid">
+          <li class="team-card reveal">
+            <span class="team-card__avatar" style="--c: var(--magenta-deep)" aria-hidden="true">KM</span>
+            <h3>Karina Maia Dick</h3>
+            <p class="team-card__role">Diretora, atriz, palhaça e produtora cultural</p>
+            <p>Graduada em Artes Cênicas (UFSM), escritora e arte-educadora. Idealizadora da Atreva-se e do Sarau dxs Atrevidxs.</p>
+          </li>
+          <li class="team-card reveal">
+            <span class="team-card__avatar" style="--c: var(--olive-deep)" aria-hidden="true">MC</span>
+            <h3>Marcos Caye</h3>
+            <p class="team-card__role">Diretor, ator, palhaço e produtor cultural</p>
+            <p>Mestre em Artes Visuais (UFSM) e diretor da Casa das Artes – teatro, circo e dança. Há mais de 10 anos elabora e gere projetos culturais.</p>
+          </li>
+          <li class="team-card reveal">
+            <span class="team-card__avatar" style="--c: var(--vermilion-deep)" aria-hidden="true">TM</span>
+            <h3>Thayná Máximo</h3>
+            <p class="team-card__role">Atriz, palhaça e produtora</p>
+            <p>Formada em Interpretação Teatral (UFSM). Medalha de Mérito Teatral Edmundo Cardoso (2025) e oficineira de acrobacias.</p>
+          </li>
+          <li class="team-card reveal">
+            <span class="team-card__avatar" style="--c: var(--indigo)" aria-hidden="true">TV</span>
+            <h3>Tatiana Barrios Vinadé</h3>
+            <p class="team-card__role">Atriz, diretora e performer</p>
+            <p>Bacharela em Artes Cênicas (UFSM), mestre e doutoranda em Artes Visuais. Pesquisa danças e corporeidades das religiões afro-brasileiras.</p>
+          </li>
+          <li class="team-card reveal">
+            <span class="team-card__avatar" style="--c: var(--ink); --t: var(--amber)" aria-hidden="true">ZV</span>
+            <h3>Zezé Vivian</h3>
+            <p class="team-card__role">Ator, arte-educador e oficineiro</p>
+            <p>Bacharel em Artes Cênicas (UFSM) e licenciando em Teatro. Contador de histórias, oficineiro de teatro e produtor cultural.</p>
+          </li>
+          <li class="team-card reveal">
+            <span class="team-card__avatar" style="--c: #57377A" aria-hidden="true">AB</span>
+            <h3>Alisson Barbosa</h3>
+            <p class="team-card__role">Ator, fotógrafo e videomaker</p>
+            <p>Cientista social em formação, poeta e integrante do Sarau dxs Atrevidxs. Atua também na produção e na assistência administrativa.</p>
+          </li>
+          <li class="team-card reveal">
+            <span class="team-card__avatar" style="--c: #256560" aria-hidden="true">BS</span>
+            <h3>Bruno Schultz</h3>
+            <p class="team-card__role">Ator, músico e palhaço</p>
+            <p>Músico e ator do elenco de Kiriku e Contos de Ananse; assina a trilha sonora e dá vida ao palhaço Padunt’zzz no Desconcerto.</p>
+          </li>
+        </ul>
+        <p class="team-note">E com passagens especiais de Gelton Quadros, Victória Leal, Filipe Maramba e tantxs outrxs artistas que escrevem, vestem, iluminam, fotografam e sobem ao palco com a gente.</p>
       </div>
     </section>
 
-    <!-- Dúvidas frequentes -->
-    <section id="duvidas" class="container reveal">
-      <div class="section-head">
-        <span class="section-label">Sem medo de começar</span>
-        <h2>Dúvidas comuns de quem está chegando agora</h2>
-      </div>
-
-      <div class="faq-list">
-        <div class="faq-item">
-          <button class="faq-q" type="button">
-            Preciso saber programar para usar o OpenCode?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <div class="faq-a-inner">
-              De jeito nenhum! Você conversa comigo do mesmo jeito que conversaria com uma pessoa da área criativa ou de tecnologia: dizendo o que precisa, o que gosta e o que quer mudar. Eu traduzo tudo isso em arquivos que funcionam.
-            </div>
+    <!-- ===================== 07 · DIÁRIO DE PALCO ===================== -->
+    <section class="section diary" id="diario" aria-labelledby="diary-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow__num" style="--c: var(--vermilion-deep)">07</span> Diário de palco</p>
+            <h2 class="section-title" id="diary-title">Notícias que <em>a gente celebra.</em></h2>
           </div>
-        </div>
+          <p class="section-head__note">Alguns capítulos recentes desta história — de premiações a estreias, de escolas a feiras do livro.</p>
+        </header>
 
-        <div class="faq-item">
-          <button class="faq-q" type="button">
-            E se eu não gostar da primeira versão do meu site?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <div class="faq-a-inner">
-              É super normal ajustar até ficar a sua cara! Você pode pedir para mudar cores, fontes, ordem das seções, fotos ou textos quantas vezes precisar. A primeira versão é só o ponto de partida.
+        <ol class="timeline">
+          <li class="timeline__item reveal">
+            <span class="timeline__year" aria-hidden="true">2026</span>
+            <div class="timeline__content">
+              <span class="timeline__tag" style="--c: var(--amber); --t: var(--ink)">Prêmio</span>
+              <h3>Sarau dxs Atrevidxs é premiado pelo Edital 004/2026</h3>
+              <p>A Secretaria de Cultura de Santa Maria reconheceu a trajetória do nosso Ponto de Cultura nas Premiações de Pontos de Cultura. O prêmio vai financiar a segunda coletânea poética do coletivo, pelo selo Atrevimento Editora, com lançamento previsto para 2027.</p>
             </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" type="button">
-            É seguro deixar você mexer nos meus arquivos?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <div class="faq-a-inner">
-              Sim. Eu trabalho dentro da pasta do projeto que você escolheu e evito apagar ou sobrescrever coisas importantes sem conferir antes. Você acompanha tudo o que é criado e alterado.
+          </li>
+          <li class="timeline__item reveal">
+            <span class="timeline__year" aria-hidden="true">2026</span>
+            <div class="timeline__content">
+              <span class="timeline__tag" style="--c: var(--magenta-deep)">Estreia</span>
+              <h3>“Sossego” estreia no Theatro Treze de Maio</h3>
+              <p>Em 16 de julho, o novo espetáculo adulto subiu ao palco com texto e direção de Karina Maia. Em outubro, foi selecionado para a mostra competitiva do 25º Festival de Teatro de Rosário do Sul, com Zezé Vivian indicado como melhor ator coadjuvante por Nico Pedra.</p>
             </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" type="button">
-            Consigo ver o site funcionando antes de publicar na internet?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <div class="faq-a-inner">
-              Sim! Tudo é criado primeiro no seu computador e você pode abrir na hora no navegador para clicar, rolar e testar com calma. Só vai para a internet quando você decidir que está pronto.
+          </li>
+          <li class="timeline__item reveal">
+            <span class="timeline__year" aria-hidden="true">2026</span>
+            <div class="timeline__content">
+              <span class="timeline__tag" style="--c: var(--indigo)">Circulação</span>
+              <h3>Livrônio Conta encanta a 45ª Feira do Livro de Camaquã</h3>
+              <p>No dia 4 de novembro, Marcos Caye levou o personagem ao palco montado na Praça Zeca Netto, na programação promovida pelo SESC Camaquã e pela prefeitura, e fez a alegria das crianças presentes.</p>
             </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" type="button">
-            O OpenCode serve só para criar sites?
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-a">
-            <div class="faq-a-inner">
-              Não! Criar sites é um dos usos mais legais, mas eu também posso criar imagens e vídeos, organizar pastas, resumir PDFs, pesquisar na internet, montar pequenas ferramentas sob medida e automatizar tarefas do seu dia a dia.
+          </li>
+          <li class="timeline__item reveal">
+            <span class="timeline__year" aria-hidden="true">2025</span>
+            <div class="timeline__content">
+              <span class="timeline__tag" style="--c: var(--vermilion-deep)">Reconhecimento</span>
+              <h3>“Contos de Ananse” é eleito Melhor Espetáculo Infantil no XXXII Festivale</h3>
+              <p>O espetáculo representou a Atreva-se em Rolante/RS, no XXXII Festivale – Festival de Teatro do Vale do Paranhana, e levou o principal prêmio da categoria infantil.</p>
             </div>
-          </div>
-        </div>
+          </li>
+          <li class="timeline__item reveal">
+            <span class="timeline__year" aria-hidden="true">2025</span>
+            <div class="timeline__content">
+              <span class="timeline__tag" style="--c: var(--olive-deep)">Novas cenas</span>
+              <h3>Blau Nunes estreia em Val de Serra e Thayná Máximo recebe medalha</h3>
+              <p>Em 21 de agosto, a contação inspirada em Simões Lopes Neto estreou na I Semana do Folclore do CTG Tropeiro Serrano. No mesmo mês, Thayná Máximo recebeu a Medalha de Mérito Teatral Edmundo Cardoso, em Santa Maria.</p>
+            </div>
+          </li>
+          <li class="timeline__item reveal">
+            <span class="timeline__year" aria-hidden="true">2024<span class="timeline__year-rest">–25</span></span>
+            <div class="timeline__content">
+              <span class="timeline__tag" style="--c: var(--ink); --t: var(--amber)">10 anos</span>
+              <h3>Uma década de Kiriku, novo livro e muitas escolas</h3>
+              <p>Kiriku celebrou 10 anos de circulação com apresentações em bairros de Santa Maria e cidades do interior e litoral do RS. “Memórias de Céu e Terra” estreou e rodou escolas e feiras, e o livro “Sarau dxs Atrevidxs – 10 anos de atrevimentos poéticos”, com 33 artistas, foi lançado na 52ª Feira do Livro de Santa Maria.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
+    <!-- ===================== 08 · CONTATO ===================== -->
+    <section class="section contact" id="contato" aria-labelledby="contact-title">
+      <div class="container contact__grid">
+        <div class="contact__copy reveal">
+          <p class="eyebrow eyebrow--light"><span class="eyebrow__num" style="--c: var(--amber); --t: var(--ink)">08</span> Contato</p>
+          <h2 class="section-title section-title--light" id="contact-title">Bora fazer <em>teatro junto?</em></h2>
+          <p class="lead">Conte o que você está imaginando: uma temporada, uma feira do livro, uma formação na escola ou aquele evento que precisa de histórias. A produção responde com carinho e agilidade.</p>
 
-    <!-- Chamada final -->
-    <section id="comecar" class="container reveal">
-      <div class="cta-banner">
-        <h2>Pronta para tirar sua primeira ideia do papel?</h2>
-        <p>
-          Você não precisa ter tudo planejado. Basta mandar uma primeira mensagem simples contando o que quer criar — a gente descobre o resto juntos.
-        </p>
+          <ul class="contact__cards" aria-label="Formas de falar com a Atreva-se">
+            <li>
+              <a href="mailto:atrevasecompanhiadeteatro@gmail.com">
+                <span class="label">E-mail</span>
+                <strong>atrevasecompanhiadeteatro@gmail.com</strong>
+                <span class="sub">Propostas, editais e parcerias</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/5555991643155?text=Ol%C3%A1%2C%20Atreva-se!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20teatro." target="_blank" rel="noopener">
+                <span class="label">WhatsApp</span>
+                <strong>(55) 99164-3155</strong>
+                <span class="sub">Karina Maia Dick · produção</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/atrevaseciadeteatro/" target="_blank" rel="noopener">
+                <span class="label">Instagram</span>
+                <strong>@atrevaseciadeteatro</strong>
+                <span class="sub">Bastidores, agenda e novidades</span>
+              </a>
+            </li>
+            <li>
+              <div class="contact__static">
+                <span class="label">Onde estamos</span>
+                <strong>Santa Maria, RS</strong>
+                <span class="sub">Circulamos pelo Rio Grande do Sul e pelo Brasil</span>
+              </div>
+            </li>
+          </ul>
+        </div>
 
-        <div class="cta-starter">
-          <span id="starterPrompt">“Quero fazer meu novo site, me ajuda a planejar por onde começar?”</span>
-          <button class="btn btn-primary btn-sm" id="copyStarter" type="button">Copiar mensagem</button>
+        <div class="contact__form reveal">
+          <form id="contact-form" novalidate>
+            <h3 class="form__title">Chame a produção</h3>
+            <p class="form__hint">Preencha e escolha como enviar: a mensagem já vai pronta para o WhatsApp ou para o e-mail.</p>
+
+            <p class="form__interest" id="form-interest" hidden>
+              <span>Interesse: <strong id="form-interest-text"></strong></span>
+              <button class="link-btn" type="button" id="form-interest-clear" aria-label="Limpar interesse selecionado">Limpar</button>
+            </p>
+            <input type="hidden" id="form-interest-input" name="interesse" value="">
+
+            <div class="field-row">
+              <div class="field">
+                <label for="form-nome">Seu nome <span class="req" aria-hidden="true">*</span></label>
+                <input id="form-nome" name="nome" type="text" autocomplete="name" required aria-describedby="form-nome-erro">
+                <span class="sr-only" id="form-nome-erro" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="form-fone">WhatsApp ou telefone</label>
+                <input id="form-fone" name="fone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(55) 99999-9999">
+              </div>
+            </div>
+
+            <div class="field-row field-row--flip">
+              <div class="field">
+                <label for="form-email">E-mail</label>
+                <input id="form-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com" aria-describedby="form-email-erro">
+                <span class="sr-only" id="form-email-erro" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="form-assunto">Assunto <span class="req" aria-hidden="true">*</span></label>
+                <select id="form-assunto" name="assunto" required>
+                  <option value="">Selecione…</option>
+                  <option value="Contratação de espetáculo">Contratar um espetáculo</option>
+                  <option value="Contratação de contação de histórias">Contação de histórias</option>
+                  <option value="Oficina ou formação">Oficina ou formação</option>
+                  <option value="Projeto cultural ou parceria">Projeto cultural ou parceria</option>
+                  <option value="Imprensa ou outra conversa">Imprensa ou outra conversa</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="form-mensagem">Conte um pouco mais <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="form-mensagem" name="mensagem" required placeholder="Ex.: Quero levar um espetáculo infantil para a escola, em maio, para cerca de 200 crianças…"></textarea>
+            </div>
+
+            <div class="form__actions">
+              <button class="btn btn--amber" type="submit" id="form-send-whatsapp">
+                Enviar pelo WhatsApp
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button class="btn btn--ghost-ink" type="button" id="form-send-email">Enviar por e-mail</button>
+            </div>
+            <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+            <noscript><p class="form__hint">O formulário precisa de JavaScript. Sem ele, chame direto no WhatsApp <strong>(55) 99164-3155</strong> ou escreva para <strong>atrevasecompanhiadeteatro@gmail.com</strong>.</p></noscript>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer" aria-labelledby="footer-title">
     <div class="container">
-      Feito com carinho pelo <strong>OpenCode</strong> — um exemplo simples do que podemos criar juntos. ✨
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="assets/img/logo-atrevase.png" width="760" height="218" alt="Atreva-se Companhia de Teatro" loading="lazy">
+          <p id="footer-title">Teatro que atreve. Histórias que ficam. Feito com o corpo inteiro em Santa Maria, Rio Grande do Sul, desde 2014.</p>
+        </div>
+
+        <nav class="footer__nav" aria-label="Navegação do rodapé">
+          <h2>Navegue</h2>
+          <ul>
+            <li><a href="#companhia">A companhia</a></li>
+            <li><a href="#espetaculos">Espetáculos</a></li>
+            <li><a href="#lendas">Lendas Africanas</a></li>
+            <li><a href="#sarau">Sarau dxs Atrevidxs</a></li>
+            <li><a href="#servicos">Para contratar</a></li>
+            <li><a href="#equipe">Equipe</a></li>
+            <li><a href="#diario">Diário de palco</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__contact">
+          <h2>Fale com a gente</h2>
+          <ul>
+            <li><a href="https://wa.me/5555991643155" target="_blank" rel="noopener">WhatsApp · (55) 99164-3155</a></li>
+            <li><a href="mailto:atrevasecompanhiadeteatro@gmail.com">atrevasecompanhiadeteatro@gmail.com</a></li>
+            <li><a href="https://www.instagram.com/atrevaseciadeteatro/" target="_blank" rel="noopener">Instagram · @atrevaseciadeteatro</a></li>
+            <li>Santa Maria · Rio Grande do Sul · Brasil</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© <span id="ano-atual">2026</span> Atreva-se Companhia de Teatro. Todos os direitos reservados.</p>
+        <p>Fotos do acervo da companhia e de Ronald Mendes, Karina Maia Dick, Pratício Freitas e equipe. Fontes Fraunces e DM Sans (Open Font License).</p>
+      </div>
     </div>
   </footer>
 
-  <script>
-    // Filtro dos exemplos de pedidos
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const promptCards = document.querySelectorAll('.prompt-card');
+  <a class="to-top" href="#topo" id="to-top" aria-label="Voltar ao topo da página">
+    <span aria-hidden="true">↑</span>
+  </a>
 
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const filter = btn.dataset.filter;
-        promptCards.forEach((card) => {
-          if (filter === 'todos' || card.dataset.category === filter) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
-        });
-      });
-    });
-
-    // Função de copiar com feedback bonito
-    async function copyText(text, button, defaultLabel) {
-      const clean = text.replace(/^[“"]|[”"]$/g, '').trim();
-      try {
-        await navigator.clipboard.writeText(clean);
-      } catch {
-        const temp = document.createElement('textarea');
-        temp.value = clean;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        temp.remove();
-      }
-      button.classList.add('copied');
-      button.textContent = 'Copiado! ✓';
-      setTimeout(() => {
-        button.classList.remove('copied');
-        button.textContent = defaultLabel;
-      }, 1800);
-    }
-
-    document.querySelectorAll('.copy-btn').forEach((btn) => {
-      const label = btn.textContent;
-      btn.addEventListener('click', () => {
-        const quote = btn.closest('.prompt-card').querySelector('.prompt-quote').textContent;
-        copyText(quote, btn, label);
-      });
-    });
-
-    const copyStarter = document.getElementById('copyStarter');
-    const starterPrompt = document.getElementById('starterPrompt');
-    if (copyStarter && starterPrompt) {
-      const label = copyStarter.textContent;
-      copyStarter.addEventListener('click', () => {
-        copyText(starterPrompt.textContent, copyStarter, label);
-      });
-    }
-
-    // Accordion do FAQ
-    document.querySelectorAll('.faq-q').forEach((trigger) => {
-      trigger.addEventListener('click', () => {
-        const item = trigger.closest('.faq-item');
-        const answer = item.querySelector('.faq-a');
-        const isOpen = item.classList.contains('open');
-
-        document.querySelectorAll('.faq-item.open').forEach((openItem) => {
-          openItem.classList.remove('open');
-          openItem.querySelector('.faq-a').style.maxHeight = null;
-        });
-
-        if (!isOpen) {
-          item.classList.add('open');
-          answer.style.maxHeight = answer.scrollHeight + 'px';
-        }
-      });
-    });
-
-    // Animação suave ao rolar
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-  </script>
+  <script src="assets/js/site.js" defer></script>
 </body>
 </html>

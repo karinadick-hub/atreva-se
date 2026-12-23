@@ -1,0 +1,24 @@
+{
+  "name": "Atreva-se Companhia de Teatro",
+  "short_name": "Atreva-se",
+  "description": "Teatro adulto e infantil, palhaçaria, contação de histórias, oficinas e o Sarau dxs Atrevidxs. Santa Maria/RS, desde 2014.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#171120",
+  "theme_color": "#171120",
+  "icons": [
+    {
+      "src": "assets/img/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

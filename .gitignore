@@ -17,3 +17,6 @@ tmp/
 
 # Dependências (caso o projeto cresça no futuro)
 node_modules/
+
+# Ferramentas locais do agente (não fazem parte do site)
+.opencode/
